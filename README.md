@@ -4,16 +4,18 @@ PitchRoom is a football analytics and match prediction application. It combines 
 
 ## Quick Start (Windows x64)
 
-You need access to the private GitHub repository and a separate copy of `PitchRoom-Resources-v3.3.0.zip` from the project owner. Verify the archive against the SHA-256 checksum supplied by the owner. Archives marked `LOCAL-ONLY` are not for distribution.
+GitHub provides the source code only. Obtain your own compatible datasets, forecasts, and assets from sources you are authorized to use. Start with the [data sources](docs/data-sources.md), [required file layout](scripts/resource-layout.json), and [resource preparation guide](docs/data-setup.md). A clone alone cannot run the full demo, and independently sourced data may produce different results.
 
 **Prerequisites:** Git, PowerShell 7, JDK 17+, Maven 3.9.x (tested with 3.9.12), Node.js 22.12+, and pnpm 11.25.0. Make sure these tools are on `PATH`. Initial setup requires internet access and installs PostgreSQL automatically. The prediction tests require Python 3.10+, but launching the app does not require Python or model retraining.
 
 ```powershell
-git clone --branch v3.3.0 https://github.com/JaimeFine/PitchRoom.git
+git clone https://github.com/JaimeFine/PitchRoom.git
 cd PitchRoom
 pwsh -NoProfile -File .\scripts\setup.ps1 -ResourceArchive "$HOME\Downloads\PitchRoom-Resources-v3.3.0.zip"
 pwsh -NoProfile -File .\demo.ps1
 ```
+
+Replace the archive path with your own compatible resource ZIP. The original resource bundle is for authorized teammates only and is not distributed through GitHub. If you receive that bundle privately, verify its SHA-256 against the separately supplied checksum.
 
 After setup, run only the last command. Open the URL printed in the console. Enter **Q** to stop the application or **O** to reopen it in your browser. See [Troubleshooting](docs/troubleshooting.md) for setup and resource validation errors.
 
