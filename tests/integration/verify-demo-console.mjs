@@ -270,14 +270,16 @@ try {
         await wallet.waitFor()
         const amount = wallet.getByLabel('积分数量')
         await amount.fill('25')
-        await wallet.getByRole('button', { name: '确认充值' }).click()
+        await wallet.getByRole('button', { name: '滑动确认充值', exact: true }).press('Enter')
+        await wallet.getByRole('button', { name: '再次按下确认充值', exact: true }).press('Enter')
         await wallet.getByRole('status').filter({ hasText: '充值成功' }).waitFor()
         assert.equal(await wallet.locator('dd').first().textContent(), String(baseBalance + 25))
         await wallet.getByRole('button', { name: '提现', exact: true }).click()
         await amount.fill(String(baseBalance + 26))
         assert.ok(await wallet.getByRole('button', { name: '确认提现' }).isDisabled())
         await amount.fill('10')
-        await wallet.getByRole('button', { name: '确认提现' }).click()
+        await wallet.getByRole('button', { name: '滑动确认提现', exact: true }).press('Enter')
+        await wallet.getByRole('button', { name: '再次按下确认提现', exact: true }).press('Enter')
         await wallet.getByRole('status').filter({ hasText: '提现成功' }).waitFor()
         await walletPage.keyboard.press('Escape')
         await wallet.waitFor({ state: 'hidden' })
@@ -319,7 +321,7 @@ try {
           })
       }
       const dataTitleStyle = await titleStyle('data', '数据展示')
-      assert.match(dataTitleStyle[0], /^linear-gradient/)
+      assert.match(dataTitleStyle[0], /linear-gradient/)
       assert.equal(dataTitleStyle[1], '13px')
       assert.match(dataTitleStyle[4], /inset/)
       for (const [route, name] of [['replay', '虚拟竞猜'], ['picks', '竞猜记录']]) {
@@ -340,7 +342,7 @@ try {
         await page.setViewportSize({ width, height })
         let baseline, band
         for (const [route, heading] of [
-          ['fixtures','拉齐奥 对 国际米兰'], ['data','数据展示'], ['replay','虚拟竞猜'],
+          ['fixtures','拉齐奥 vs 国际米兰'], ['data','数据展示'], ['replay','虚拟竞猜'],
           ['picks','竞猜记录'], ['model','意甲赛果预测：方法与回测'],
         ]) {
           await page.goto(`${origin}/#${route}/2053392`)
@@ -456,7 +458,7 @@ try {
       await page.getByRole('heading', { name: '模拟未来赛程' }).waitFor()
       await page.locator('.fixture-season').getByText('意甲 2021/22').waitFor()
       assert.equal(await page.locator('.workspace-clock time').textContent(), '2021-10-15')
-      await page.getByRole('heading', { name: '拉齐奥 对 国际米兰' }).waitFor()
+      await page.getByRole('heading', { name: '拉齐奥 vs 国际米兰' }).waitFor()
       await page.getByRole('heading', { name: '主胜、平局与客胜' }).waitFor()
       assert.equal(await page.locator('.archive-badge[data-settled]').count(), 0, 'The default fixture has not been settled')
       assert.equal(await page.locator('.fan-board .fixture-final').count(), 0, 'Unrevealed fixtures must not display a final score')

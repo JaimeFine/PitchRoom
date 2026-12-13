@@ -10,7 +10,9 @@ $runtime = Join-Path $root '.runtime'
 $replay = Join-Path $root 'scripts/replay.ps1'
 $catalog = Join-Path $root 'prediction/artifacts/simulation-catalog.json'
 $samples = Join-Path $frontend 'src/mocks/data'
-$pgBin = Join-Path $runtime 'postgres/node_modules/@embedded-postgres/windows-x64/native/bin'
+. "$root/scripts/postgres-path.ps1"
+$pgRoot = Get-PostgresRoot $root
+$pgBin = Join-Path $pgRoot '.runtime/postgres/node_modules/@embedded-postgres/windows-x64/native/bin'
 $postgres = Join-Path $pgBin 'postgres.exe'
 $pgctl = Join-Path $pgBin 'pg_ctl.exe'
 $data = Join-Path $runtime 'pg-replay-demo'
@@ -122,11 +124,12 @@ try {
     Set-DemoEnv 'MATCHROOM_API_TARGET' $apiOrigin
 
     Write-Host '正在启动 PostgreSQL…'
+    $pgData = Join-Path $pgRoot ([IO.Path]::GetRelativePath($root,$data))
     if (!(Test-Path -LiteralPath (Join-Path $data 'PG_VERSION'))) {
-        & $replay init-db $data *> (Join-Path $logDir 'init-db.log')
+        & $replay init-db $pgData *> (Join-Path $logDir 'init-db.log')
         if ($LASTEXITCODE -ne 0) { throw "PostgreSQL 初始化失败。日志：$logDir/init-db.log" }
     }
-    $dbProcess = Start-LocalProcess $postgres @('-D',$data,'-p',"$dbPort",'-h','127.0.0.1') $root 'postgres'
+    $dbProcess = Start-LocalProcess $postgres @('-D',$pgData,'-p',"$dbPort",'-h','127.0.0.1') $pgRoot 'postgres'
     Wait-Ready 'PostgreSQL' $dbProcess { Test-TcpPort $dbPort }
 
     Write-Host '正在编译赛事服务…'
@@ -173,7 +176,7 @@ try {
     try { Stop-OwnedProcess $apiProcess } catch { Write-Warning "关闭后端时出现问题：$_" }
     try {
         if ($dbProcess -and !$dbProcess.HasExited) {
-            & $pgctl stop -D $data -m fast -w 2>&1 | Out-Null
+            & $pgctl stop -D $pgData -m fast -w 2>&1 | Out-Null
             if ($LASTEXITCODE -ne 0 -or !$dbProcess.WaitForExit(6000)) { Stop-OwnedProcess $dbProcess }
         }
     } catch { Write-Warning "关闭 PostgreSQL 时出现问题：$_"; Stop-OwnedProcess $dbProcess }
@@ -199,8 +202,3 @@ try {
     if ($uiProcess -or $apiProcess -or $dbProcess) { Write-Host 'PitchRoom已停止。' }
     if ([Console]::IsOutputRedirected) { [Console]::OutputEncoding = $originalConsoleEncoding }
 }
-
-
-
-
-

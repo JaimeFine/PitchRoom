@@ -36,7 +36,9 @@ if ($Action -eq 'build') {
 }
 if ($Action -eq 'init-db') {
     if ($ReplayArgs.Count -ne 1) { throw 'init-db <absolute scratch data directory>' }
-    $init = Join-Path $runtime 'postgres/node_modules/@embedded-postgres/windows-x64/native/bin/initdb.exe'
+    . "$PSScriptRoot/postgres-path.ps1"
+    $pgRoot = Get-PostgresRoot $root
+    $init = Join-Path $pgRoot '.runtime/postgres/node_modules/@embedded-postgres/windows-x64/native/bin/initdb.exe'
     & $init -D $ReplayArgs[0] -U postgres --encoding=UTF8 --locale=C --auth=trust
     exit $LASTEXITCODE
 }
