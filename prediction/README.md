@@ -7,10 +7,18 @@ test split, and exports a replay forecast in the frozen v1 contract.
 
 ## Reproduce
 
-From the repository root, with the resource package installed:
+To rebuild the prediction resources from a compatible, authorized SQL dump, run these commands from the repository root. The dump must expose the `fact_game_result` data in the format expected by `matchroom_prediction/sql_source.py` and `matchroom_prediction/dataset.py`. The simulation and matchday exporters expect the resulting Serie A cache in `data/league_56_matches.csv`; an unrelated league is not a drop-in substitute.
 
 ```powershell
-python prediction/run.py --rebuild --source <authorized-handoff.sql>
+python prediction/run.py --rebuild --source 'C:\path\to\authorized-handoff.sql'
+python prediction/run_forecast_experiment.py
+python prediction/export_matchday.py
+python prediction/export_simulation.py
+```
+
+To check the outputs, either install the supplied resources or complete the rebuild first:
+
+```powershell
 Push-Location prediction
 python -m unittest discover -s tests -v
 Pop-Location
