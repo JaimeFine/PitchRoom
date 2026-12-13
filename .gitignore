@@ -41,7 +41,6 @@ Thumbs.db
 /prediction/artifacts/
 /prediction/data/
 /src/main/ui/src/mocks/data/
-/src/main/ui/src/assets/pitchroom-icon.png
 /src/main/ui/public/crests/
 /src/main/ui/public/statsbomb-open-data-credit.png
 /docs/frontend/*.jpg

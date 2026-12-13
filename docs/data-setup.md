@@ -2,7 +2,7 @@
 
 ## Preparing your own resources
 
-The public repository does not include the original data or artwork. Use the [source inventory](data-sources.md) and [required file layout](../scripts/resource-layout.json) to identify compatible inputs. Arbitrary CSVs are not drop-in replacements: the demo expects compatible schemas, fixture IDs, and team mappings.
+The public repository includes the PitchRoom logo, but not the original data, derived forecasts, or third-party artwork. Use the [source inventory](data-sources.md) and [required file layout](../scripts/resource-layout.json) to identify compatible inputs. Arbitrary CSVs are not drop-in replacements: the demo expects compatible schemas, fixture IDs, and team mappings.
 
 - To generate curated JSON from compatible TSVs, set `MATCHROOM_HANDOFF_DIR` and run `pnpm --dir src/main/ui mocks:generate`. The generator lists the expected inputs.
 - See the [prediction guide](../prediction/README.md) for the SQL input contract and export commands. Use only data and artwork you are authorized to use; independent inputs may not reproduce the original demo.

@@ -4,7 +4,7 @@ PitchRoom is a football analytics and match prediction application. It combines 
 
 ## Quick Start (Windows x64)
 
-GitHub provides the source code only. Obtain your own compatible datasets, forecasts, and assets from sources you are authorized to use. Start with the [data sources](docs/data-sources.md), [required file layout](scripts/resource-layout.json), and [resource preparation guide](docs/data-setup.md). A clone alone cannot run the full demo, and independently sourced data may produce different results.
+GitHub contains the application code and project-owned assets, including the PitchRoom logo. The original datasets and generated forecasts stay off GitHub. Obtain compatible local data and any third-party artwork you are authorized to use. Start with the [data sources](docs/data-sources.md), [required file layout](scripts/resource-layout.json), and [resource preparation guide](docs/data-setup.md). A clone alone cannot run the full demo, and independently sourced data may produce different results.
 
 **Prerequisites:** Git, PowerShell 7, JDK 17+, Maven 3.9.x (tested with 3.9.12), Node.js 22.12+, and pnpm 11.25.0. Make sure these tools are on `PATH`. Initial setup requires internet access and installs PostgreSQL automatically. The prediction tests require Python 3.10+, but launching the app does not require Python or model retraining.
 
@@ -39,7 +39,7 @@ PitchRoom runs as one application: the default demo builds the Vue bundle and Sp
 
 ## Verification
 
-With resources installed, run `pwsh -NoProfile -File .\scripts\verify.ps1`. It checks resources, tests the frontend and prediction code, builds Vue and Spring Boot, and exercises the isolated launcher and API. Without the resource pack, CI tests only the resource-independent portion; a full Vue build uses local JSON modules and the brand icon supplied by the pack. See [demo verification](docs/demonstration.md) for the optional browser suite.
+With resources installed, run `pwsh -NoProfile -File .\scripts\verify.ps1`. It checks resources, tests the frontend and prediction code, builds Vue and Spring Boot, and exercises the isolated launcher and API. Without the resource pack, CI tests only the resource-independent portion; a full Vue build uses locally supplied JSON modules. See [demo verification](docs/demonstration.md) for the optional browser suite.
 
 ## Licensing
 
