@@ -1,0 +1,6 @@
+{
+  "name": "pitchroom-postgres-runtime",
+  "version": "3.3.0",
+  "private": true,
+  "dependencies": { "@embedded-postgres/windows-x64": "17.12.0-beta.19" }
+}

@@ -1,0 +1,116 @@
+/* A single frame for the index and its content on both routes. */
+.section-book {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  border: 1px solid rgb(166 185 172 / .23);
+  border-radius: var(--rad);
+  --section-paper: #111b15;
+  background: var(--section-paper);
+}
+.analysis-book { margin-block-start: var(--workspace-gap); }
+.analysis-sheet {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.analysis-book { --divider-inset: clamp(8px, 1vw, 14px); }
+.analysis-sheet :is(.analysis-grid, .score-layout) { gap: 0; align-items: stretch; }
+.analysis-sheet :is(.analysis-grid, .score-layout) > .insight { position: relative; min-width: 0; }
+.analysis-sheet .score-room { align-self: stretch; }
+/* Draw short rules instead of exposing the grid background at the frame. */
+.analysis-sheet .insight::before, .analysis-sheet .insight::after, .analysis-book .analysis-filters::after {
+  position: absolute;
+  pointer-events: none;
+  background: var(--line);
+}
+.analysis-sheet .insight::before, .analysis-book .analysis-filters::after {
+  inset-inline: var(--divider-inset);
+  block-size: 1px;
+}
+.analysis-sheet .insight::before { inset-block-start: 0; }
+.analysis-sheet .insight::after {
+  inset-block: var(--divider-inset);
+  inset-inline-start: 0;
+  inline-size: 1px;
+}
+.analysis-sheet .overview-grid > :nth-child(n+3)::before { content: ''; }
+.analysis-sheet .overview-grid > :nth-child(even)::after,
+.analysis-sheet :is(.history-grid, .score-layout) > :nth-child(2)::after { content: ''; }
+@media (max-width: 520px), (min-width: 781px) and (max-width: 900px) {
+  .analysis-sheet .analysis-grid > :not(:first-child)::before { content: ''; }
+  .analysis-sheet .analysis-grid > :nth-child(n)::after { content: none; }
+}
+@media (max-width: 700px) {
+  .analysis-sheet .score-layout > :nth-child(2)::before { content: ''; }
+  .analysis-sheet .score-layout > :nth-child(2)::after { content: none; }
+}
+@media (min-width: 521px) and (max-width: 999px) {
+  .analysis-sheet .history-grid > :last-child { grid-column: 1 / -1; }
+  .analysis-sheet .history-grid > :last-child::before { content: ''; }
+}
+@media (min-width: 1000px) {
+  .analysis-sheet .history-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analysis-sheet .history-grid > :nth-child(3)::after { content: ''; }
+}
+.section-index {
+  display: grid;
+  grid-template-columns: repeat(var(--index-count), minmax(0, max-content));
+  --index-height: clamp(28px, 4.2dvh, 42px);
+  align-items: stretch;
+  gap: clamp(5px, 1vw, 16px);
+  padding-inline: clamp(8px, 1.25vw, 20px);
+  border-bottom: 1px solid var(--line);
+}
+.section-index button {
+  position: relative;
+  min-width: 0;
+  min-height: var(--index-height);
+  white-space: nowrap;
+  padding: 2px clamp(6px, .8vw, 12px);
+  border: 0;
+  background: none;
+  color: #c6cec5;
+  font-size: clamp(.75rem, 1vw, .875rem);
+  font-weight: 650;
+  line-height: 1.12;
+  transition: color 140ms ease;
+}
+.section-index button:hover { color: var(--ink); }
+.section-index button:is([aria-selected='true'],[aria-pressed='true']) { color: var(--gold-pale); font-weight: 760; }
+.section-index button:is([aria-selected='true'],[aria-pressed='true'])::after {
+  position: absolute;
+  content: '';
+  inset: auto 6px 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--gold);
+}
+.section-index button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+@media (prefers-contrast: more) {
+  .section-index button:not(:is([aria-selected='true'],[aria-pressed='true'])) { color: var(--ink); }
+  .section-index { border-bottom-color: var(--line-strong); }
+}
+@media (forced-colors: active) {
+  .section-index button:is([aria-selected='true'],[aria-pressed='true']) { color: LinkText; text-decoration: underline; }
+}
+
+.data-index-tabs { --index-count: 4; }
+.analysis-book .analysis-filters { --index-count: 3; position: relative; border-block-end-color: transparent; }
+.analysis-book .analysis-filters::after { content: ''; inset-block-end: -1px; }
+@media (prefers-contrast: more) {
+  .analysis-sheet .insight::before, .analysis-sheet .insight::after, .analysis-book .analysis-filters::after { background: var(--line-strong); }
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  .analysis-book { margin-block-start: 6px; }
+}
+@media (min-width: 1000px) and (max-height: 740px) {
+  .analysis-filters { --index-height: 28px; }
+}
+@media (max-width: 610px) {
+  .section-index { grid-template-columns: repeat(var(--index-count), minmax(0, 1fr)); gap: 2px; padding-inline: 4px; }
+  .section-index button { padding-inline: 2px; }
+}
+@media (max-height: 550px) { .section-index { --index-height: 23px; } }

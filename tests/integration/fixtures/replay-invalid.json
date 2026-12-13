@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "synthetic-replay-v1",
+  "source": "synthetic-test",
+  "sourceMatchId": "draw-test-1",
+  "homeTeam": "Test Home",
+  "awayTeam": "Test Away",
+  "originalMatchDate": "2021-06-19",
+  "featureCutoffDate": "2021-06-19",
+  "probabilities": {"HOME": 0.50, "DRAW": 0.30, "AWAY": 0.20},
+  "methodSummary": "Synthetic test probabilities, not a trained model.",
+  "result": {"homeScore": 2, "awayScore": 2}
+}

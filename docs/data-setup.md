@@ -1,0 +1,8 @@
+# Resource distribution and release maintenance
+
+1. Review `data-sources.md` and the exact list in `scripts/resource-layout.json`. Obtain permission for the current files and intended recipients. Prepare an approval JSON outside source control with `version: "3.3.0"` and `categories` mapping each category name in the provenance table to a private evidence reference. Keep the approval file private. Approval assertions do not substitute for actual permission checks.
+2. Run `pwsh -NoProfile -File .\scripts\package-data.ps1 -ApprovalFile <private-approval.json>` from the owner's complete checkout. The output in `.distribution/` contains an inventory, per-file hashes and source-tag compatibility. This script intentionally does not produce a shareable archive without approval. `-LocalVerificationOnly` builds a differently named, non-distributable rehearsal artifact.
+3. Send the approved archive and printed SHA-256 via your agreed private transfer channel, separately from the source. Do not attach it to GitHub Releases. The recipient runs `scripts/setup.ps1 -ResourceArchive <file>` as shown in the README. `scripts/install-data.ps1 -Archive <file>` restores just the payload; rerunning with identical files is safe.
+4. For a new release, update and audit the resource layout/version, run package and verify on a fresh clone with the new archive, stage and inspect only approved source, and push a normal commit and matching annotated tag. Never replace a released archive or tag without explicitly versioning the replacement.
+
+Optional training: the raw handoff SQL can be supplied separately **only if permitted**. No raw training archive is needed for a demonstration and none is generated automatically.

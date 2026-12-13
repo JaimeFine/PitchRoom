@@ -1,0 +1,2 @@
+<template><section class="quality-stages" aria-label="清洗漏斗数据就绪状态"><strong>阶段统计待核对</strong><p>当前可核对的是历史规模，尚无同一范围、同一单位的完整清洗链路，暂不绘制漏斗。</p><dl><dt>已知规模来源</dt><dd>原始快照与有赛果比赛：交付材料《04-数据质量报告》；分析范围比赛：项目 README。</dd><dt>漏斗接入所需字段</dt><dd>阶段名称、记录数量、统一单位、统计范围、规则顺序及可核对的来源。快照链路与比赛链路分别提供。</dd><dt>联赛重算</dt><dd>等待后端提供按联赛的阶段统计后开放。</dd></dl></section></template>
+<style scoped>.quality-stages{padding:20px;font-size:16px;line-height:1.8;color:#a9b7ca}.quality-stages strong{color:#efb66d}.quality-stages dt{color:#edf2fa;margin-top:14px}.quality-stages dd{margin:4px 0}</style>

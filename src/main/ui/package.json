@@ -1,0 +1,35 @@
+{
+  "name": "pitchroom-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "mocks:generate": "node scripts/generate-mocks.mjs",
+    "mocks:check": "node scripts/generate-mocks.mjs --check",
+    "test:data": "node --test tests/mock-utils.test.mjs tests/data-service.test.mjs",
+    "test:charts": "node --test tests/chart-controller.test.mjs",
+    "test:business": "node --test tests/business-options.test.mjs",
+    "test:filters": "node --test tests/page-filters.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:bundle": "vue-tsc --noEmit && vite build --outDir ../../../target/ui-dist --emptyOutDir",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0",
+    "element-plus": "^2.11.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

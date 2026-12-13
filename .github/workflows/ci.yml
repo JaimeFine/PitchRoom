@@ -1,0 +1,28 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: src/main/ui/package.json
+      - run: pnpm --dir src/main/ui install --frozen-lockfile
+      # The other suites, full typecheck and Vite build require approved JSON and the brand mark.
+      - run: cd src/main/ui && pnpm exec node --test tests/betting.test.mjs tests/chart-controller.test.mjs tests/mock-utils.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=prediction:prediction/tests python -m unittest -v test_features test_model test_score_model test_sql_source

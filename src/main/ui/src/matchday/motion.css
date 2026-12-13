@@ -1,0 +1,168 @@
+/* Shared motion: micro interactions and foreground effects. */
+.page-shell {
+  --motion-out: cubic-bezier(.2,.7,.25,1);
+  --motion-quick: 150ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Row arrows / The arrows already on the rows also respond to keyboard focus. */
+  .page-shell :is(.fixture,.pick-row,.curated-fixture) :is(.chevron,.fixture-caret) {
+    transition: translate var(--motion-quick) var(--motion-out);
+  }
+  .page-shell :is(.fixture,.pick-row,.curated-fixture):not(:disabled):focus-visible :is(.chevron,.fixture-caret) {
+    translate: 3px;
+  }
+  @media (hover: hover) {
+    .page-shell :is(.fixture,.pick-row,.curated-fixture):not(:disabled):hover :is(.chevron,.fixture-caret) {
+      translate: 3px;
+    }
+  }
+
+  /* Standalone buttons have no selection to slide between: just a small elastic press. */
+  .page-shell :is(button,[role='button'],.wordmark,.markets:not(:disabled) label):not(.rubber-segment *, .wallet-slide) {
+    transition: scale 175ms cubic-bezier(.24,.75,.4,1.13),
+      background-color var(--motion-quick) ease, color var(--motion-quick) ease;
+  }
+  .page-shell :is(button,[role='button'],.wordmark,.markets:not(:disabled) label):not(:disabled,[aria-disabled='true'],.rubber-segment *, .wallet-slide):active {
+    scale: .98;
+  }
+}
+
+/* Rubber Segment: independent edges keep the existing tab geometry, for pills and lines. */
+.rubber-segment { position: relative; }
+@media screen and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+  .rubber-segment {
+    isolation: isolate;
+    --segment-lead: 260ms cubic-bezier(.21,.78,.32,1);
+    --segment-trail: 295ms cubic-bezier(.2,.63,.36,1.055) 30ms;
+  }
+  .rubber-segment[data-segment-ready]::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: var(--segment-top);
+    height: var(--segment-height);
+    left: var(--segment-left);
+    right: var(--segment-right);
+    border: 1px solid var(--gold-edge);
+    border-radius: 7px;
+    background: var(--gold-metal);
+  }
+  .rubber-segment[data-segment-moving]::before {
+    transition: left var(--segment-trail), right var(--segment-lead);
+  }
+  .rubber-segment[data-segment-moving][data-segment-direction='start']::before {
+    transition: left var(--segment-lead), right var(--segment-trail);
+  }
+  .rubber-segment[data-segment-line][data-segment-ready]::before {
+    border: 0;
+    border-radius: 2px 2px 0 0;
+    background: var(--gold);
+  }
+  .page-shell .head-inner nav.rubber-segment[data-segment-ready] > a[aria-current]::after {
+    content: none;
+  }
+  .rubber-segment[data-segment-rail][data-segment-ready]::before {
+    z-index: 1;
+    right: auto;
+    bottom: var(--segment-bottom);
+    width: 2px;
+    height: auto;
+    border: 0;
+    border-radius: 2px;
+    background: var(--picker-accent, var(--gold));
+  }
+  .rubber-segment[data-segment-rail][data-segment-moving]::before {
+    transition: top var(--segment-trail), bottom var(--segment-lead), left 220ms var(--motion-out);
+  }
+  .rubber-segment[data-segment-rail][data-segment-moving][data-segment-direction='start']::before {
+    transition: top var(--segment-lead), bottom var(--segment-trail), left 220ms var(--motion-out);
+  }
+  .page-shell .fan-board .fixture-list.rubber-segment[data-segment-ready] .fixture.is-active,
+  .data-shell .data-workbench .fixture-choices.rubber-segment[data-segment-ready] .curated-fixture[aria-pressed='true'],
+  .data-shell .data-workbench .season-options.rubber-segment[data-segment-ready] .season-option[aria-pressed='true'] {
+    box-shadow: none;
+  }
+  .section-index.rubber-segment[data-segment-ready] > button::after { content: none; }
+  .data-shell .data-workbench .work-tabs.rubber-segment[data-segment-ready] > button,
+  .page-shell .replay-switch.rubber-segment[data-segment-ready] > .button { background: transparent; }
+  .data-shell .data-workbench .work-tabs.rubber-segment[data-segment-ready] > button[aria-pressed='true'],
+  .page-shell .replay-switch.rubber-segment[data-segment-ready] > .button[aria-pressed='true'] {
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--gold-pale);
+  }
+}
+
+/* Featured reveal / React Bits Animated Content-inspired, once per panel mount.
+   No timers, scroll listeners, layout changes, or motion on the pitch layer. */
+@media (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+  .route-view [data-motion-panel] { animation: pitch-surface-reveal 320ms cubic-bezier(.22,.61,.36,1); }
+  @keyframes pitch-surface-reveal {
+    from { opacity: .68; translate: 0 7px; }
+    to { opacity: 1; translate: none; }
+  }
+}
+
+/* Spotlight / Spotlight Card-inspired stadium light; follows a mouse only. */
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+  .page-shell:not([data-spotlight-page]) .route-view [data-motion-panel] { position: relative; isolation: isolate; }
+  :is(.page-shell[data-spotlight-page], .page-shell:not([data-spotlight-page]) .route-view [data-motion-panel])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    corner-shape: inherit;
+    opacity: 0;
+    background: radial-gradient(ellipse var(--spotlight-width, 235px) var(--spotlight-height, 170px) at var(--spotlight-x, 0) var(--spotlight-y, 0),
+      rgb(248 250 250 / .059), rgb(204 220 214 / .024) 48%, transparent 100%);
+    transition: opacity 190ms var(--motion-out);
+  }
+  /* Mask out the interior: only the nearest 1px of bevel catches the light. */
+  @supports (mask-composite: exclude) {
+    .crystal-rim {
+      position: absolute; inset: 0; padding: 1px; border-radius: inherit; corner-shape: inherit;
+      pointer-events: none; opacity: 0; transition: opacity 210ms var(--motion-out);
+      background: radial-gradient(ellipse 166px 120px at var(--spotlight-x, 0) var(--spotlight-y, 0), rgb(247 255 252 / .52), rgb(230 244 239 / .24) 39%, transparent);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+    [data-spotlight-active] > .crystal-rim { opacity: var(--edge-light, 0); }
+  }
+  .page-shell[data-spotlight-page] {
+    --spotlight-width: clamp(180px, 20vw, 300px);
+    --spotlight-height: clamp(130px, 21vh, 205px);
+  }
+  :is(.page-shell[data-spotlight-page], .page-shell:not([data-spotlight-page]) .route-view [data-motion-panel])[data-spotlight-active]::after { opacity: 1; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .page-shell .head-inner nav a[aria-current] { text-decoration: underline; }
+  .page-shell .head-inner nav a[aria-current]::after { content: none; }
+}
+@media print {
+  .route-view [data-motion-panel] { animation: none; }
+  .page-shell[data-spotlight-page]::after, .route-view [data-motion-panel]::after { content: none; }
+}
+
+/* The proxy rim must not take a grid or flex slot when motion is off. */
+.crystal-rim { position: absolute; pointer-events: none; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  .prob-strip span { transition: flex-grow 380ms var(--motion-out); }
+  .analysis-sheet .prob-strip span { animation: instrument-share 380ms var(--motion-out); }
+  @keyframes instrument-share { from { flex-grow: var(--previous-share); } }
+  .forecast-triplet strong, .prob-labels strong { animation: instrument-readout 260ms var(--motion-out); }
+  @keyframes instrument-readout { from { opacity: .58; } }
+  .page-shell .replay-controls .markets:not(:disabled) label {
+    transition: background-color 190ms ease, border-color 190ms ease, box-shadow 190ms ease, scale 150ms var(--motion-out);
+  }
+  .replay-controls .save-confirmed { position: relative; overflow: hidden; }
+  .replay-controls .save-confirmed::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 36%, rgb(205 255 232 / .27) 50%, transparent 64%);
+    animation: saved-reflection 510ms ease-out both;
+  }
+  @keyframes saved-reflection { from { transform: translateX(-75%); } to { transform: translateX(75%); } }
+}

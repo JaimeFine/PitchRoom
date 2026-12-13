@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.matchroom.repository.DatasetMapper">
+    <select id="meta" resultType="string">
+        SELECT meta::text FROM dataset WHERE dataset_key = #{dataset}
+    </select>
+    <select id="read" resultType="string">
+        SELECT payload::text FROM dataset_record
+        WHERE dataset_key = #{dataset} AND section = #{section}
+        <if test="key != null">AND record_key = #{key}</if>
+        ORDER BY sort_order
+    </select>
+    <select id="ratings" resultType="string">
+        SELECT payload::text FROM dataset_record
+        WHERE dataset_key = 'ratings' AND section = 'rows' AND record_key = #{season}
+        <if test="league != null and league != ''">AND payload->>'leagueId' = #{league}</if>
+        ORDER BY (payload->>'rating')::numeric DESC NULLS LAST, payload->>'teamName', sort_order
+        LIMIT #{limit}
+    </select>
+</mapper>

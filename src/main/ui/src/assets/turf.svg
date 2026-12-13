@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <!-- Same touchlines and centre as tactical-pitch.svg; ten mown lanes. -->
+  <defs>
+    <linearGradient id="nap">
+      <stop stop-color="#b1c8a8" stop-opacity=".019"/>
+      <stop offset=".96" stop-color="#c1eca3" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#c1eca3" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="lanes" x="40" width="120" height="330" patternUnits="userSpaceOnUse">
+      <rect width="60" height="330" fill="url(#nap)"/>
+    </pattern>
+    <radialGradient id="fade" cx="51%" cy="44%" r="53%">
+      <stop offset=".46" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="edge"><rect width="680" height="380" fill="url(#fade)"/></mask>
+    <filter id="fibre" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".64 .22" numOctaves="2"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <g mask="url(#edge)">
+    <rect x="40" y="25" width="600" height="330" fill="#55755e" opacity=".16"/>
+    <rect x="40" y="25" width="600" height="330" fill="url(#lanes)"/>
+    <rect x="40" y="25" width="600" height="330" filter="url(#fibre)" opacity=".018"/>
+  </g>
+</svg>

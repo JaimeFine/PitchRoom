@@ -1,0 +1,57 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+
+# Build products and dependencies
+/target/
+node_modules/
+dist/
+.pnpm-store/
+.vite/
+*.tsbuildinfo
+*.class
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local services, logs, caches and IDE/tool state
+/.runtime/
+/.dsh-meow/
+.crest-cache/
+.build-temp-*/
+.sites-runtime/
+.task-tmp/
+*.log
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Distribution and owner-only inputs
+/.distribution/
+/.pitchroom-resources.json
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+/prediction/artifacts/
+/prediction/data/
+/src/main/ui/src/mocks/data/
+/src/main/ui/src/assets/pitchroom-icon.png
+/src/main/ui/public/crests/
+/src/main/ui/public/statsbomb-open-data-credit.png
+/docs/frontend/*.jpg
+/docs/superpowers/
+/.vscode/
+/.codex/
+/.agents/
+*.pem
+*.pfx
+*.key
+npm-debug.log*
+/docs/frontend/启动与构建说明.md
+/docs/frontend/legacy-launch.md

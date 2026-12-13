@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#cadbd2" stroke-opacity=".059" stroke-width="1">
+    <rect x="40" y="25" width="600" height="330" rx="3" vector-effect="non-scaling-stroke"/>
+    <path d="M340 25v330M40 91h112v198H40m600-198H528v198h112M40 145h37v90H40m600-90h-37v90h37M152 154a48 48 0 0 1 0 72m376-72a48 48 0 0 0 0 72" vector-effect="non-scaling-stroke"/>
+    <circle cx="340" cy="190" r="51" vector-effect="non-scaling-stroke"/>
+    <circle cx="340" cy="190" r="2" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

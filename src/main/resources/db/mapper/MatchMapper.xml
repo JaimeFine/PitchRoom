@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.matchroom.repository.MatchMapper">
+    <select id="reviewMatch" resultType="map">
+        SELECT match_id::text AS id, source, label, detail_available AS "hasDetails",
+               home_team AS "homeTeam", away_team AS "awayTeam", home_score AS "homeScore",
+               away_score AS "awayScore", match_date::text AS "date"
+        FROM review_match WHERE match_id = #{id}
+    </select>
+    <select id="keyEvents" resultType="map">
+        SELECT event_index AS "eventOrder", period, minute, second_of_minute AS second,
+               event_type AS type, team, player, replacement, card, outcome
+        FROM match_event WHERE match_id = #{id}
+            AND (outcome = 'Goal' OR event_type IN ('Own Goal Against', 'Substitution') OR card IS NOT NULL)
+        ORDER BY event_index
+    </select>
+    <select id="shots" resultType="map">
+        SELECT event_index AS "eventOrder", period, minute, second_of_minute AS second,
+               team, player, x, y, xg, outcome, outcome = 'Goal' AS "isGoal"
+        FROM match_event WHERE match_id = #{id} AND event_type = 'Shot'
+        ORDER BY event_index
+    </select>
+    <select id="substitutionWindow" resultType="map">
+        WITH selected AS (
+            SELECT *, minute * 60 + second_of_minute AS moment
+            FROM match_event
+            WHERE match_id = #{id} AND event_index = #{index} AND event_type = 'Substitution'
+        ), bounds AS (
+            SELECT s.*,
+                   greatest(moment - 600, (CASE period WHEN 1 THEN 0 WHEN 2 THEN 45
+                       WHEN 3 THEN 90 WHEN 4 THEN 105 END) * 60) AS lower_time,
+                   least(moment + 600, (
+                       SELECT max(e.minute * 60 + e.second_of_minute)
+                       FROM match_event e
+                       WHERE e.match_id = s.match_id AND e.period = s.period
+                         AND e.event_type = 'Half End'
+                   )) AS upper_time
+            FROM selected s
+        )
+        SELECT s.team, s.player, s.replacement, s.minute, s.second_of_minute AS second, s.period,
+               s.moment - s.lower_time AS "beforeSeconds", s.upper_time - s.moment AS "afterSeconds",
+               totals.before_count AS "beforeShots", totals.after_count AS "afterShots",
+               totals.before_xg AS "beforeXg", totals.after_xg AS "afterXg"
+        FROM bounds s
+        CROSS JOIN LATERAL (
+            SELECT count(*) FILTER (WHERE e.event_index &lt; s.event_index) AS before_count,
+                   count(*) FILTER (WHERE e.event_index &gt; s.event_index) AS after_count,
+                   sum(e.xg) FILTER (WHERE e.event_index &lt; s.event_index) AS before_xg,
+                   sum(e.xg) FILTER (WHERE e.event_index &gt; s.event_index) AS after_xg
+            FROM match_event e
+            WHERE e.match_id = s.match_id AND e.period = s.period AND e.team = s.team
+                AND e.event_type = 'Shot'
+                AND e.minute * 60 + e.second_of_minute BETWEEN s.lower_time AND s.upper_time
+        ) totals
+    </select>
+    <sql id="fixtureFields">
+        f.fixture_id AS id, f.home_team AS "homeTeam", f.away_team AS "awayTeam",
+        f.kickoff AS "kickoff", f.demo, f.review_match_id::text AS "reviewMatchId",
+        f.home_score AS "homeScore", f.away_score AS "awayScore",
+        CASE WHEN f.home_score IS NOT NULL THEN 'FINISHED'
+             WHEN f.kickoff &lt;= clock_timestamp() THEN 'LOCKED' ELSE 'OPEN' END AS status
+    </sql>
+    <select id="fixtures" resultType="map">
+        SELECT <include refid="fixtureFields"/>
+        FROM prediction_fixture f ORDER BY f.kickoff DESC, f.fixture_id
+    </select>
+    <select id="lockFixture" resultType="string">
+        SELECT fixture_id FROM prediction_fixture WHERE fixture_id = #{id} FOR UPDATE
+    </select>
+    <select id="prediction" resultType="map">
+        SELECT <include refid="fixtureFields"/>, p.pick,
+               CASE WHEN f.home_score &gt; f.away_score THEN 'HOME'
+                    WHEN f.home_score = f.away_score THEN 'DRAW'
+                    WHEN f.home_score &lt; f.away_score THEN 'AWAY' END AS outcome
+        FROM prediction_fixture f
+        LEFT JOIN prediction p ON p.fixture_id = f.fixture_id AND p.participant_id = #{participant}
+        WHERE f.fixture_id = #{id}
+    </select>
+    <insert id="savePrediction">
+        INSERT INTO prediction(fixture_id, participant_id, pick, updated_at)
+        SELECT fixture_id, #{participant}, #{pick}, clock_timestamp()
+        FROM prediction_fixture
+        WHERE fixture_id = #{id} AND kickoff &gt; clock_timestamp() AND home_score IS NULL
+        ON CONFLICT (fixture_id, participant_id)
+        DO UPDATE SET pick = EXCLUDED.pick, updated_at = EXCLUDED.updated_at
+    </insert>
+</mapper>

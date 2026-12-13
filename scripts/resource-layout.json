@@ -1,0 +1,550 @@
+{
+  "version": "3.3.0",
+  "sourceTag": "v3.3.0",
+  "files": [
+    {
+      "path": "src/main/ui/src/mocks/data/calibration.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/events.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/laliga.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/leagues.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/manifest.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/market.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/quality.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/ratings.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/src/mocks/data/team-stats.json",
+      "category": "curated-data"
+    },
+    {
+      "path": "src/main/ui/public/crests/1-fc-koln.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/1899-hoffenheim.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/ac-milan.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/ajaccio.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/almeria.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/angers.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/argentina.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/arsenal.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/aston-villa.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/atalanta.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/athletic-club.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/atletico-madrid.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/auxerre.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/barcelona.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/bayer-leverkusen.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/bayern-munich.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/belgium.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/bologna.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/borussia-dortmund.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/borussia-monchengladbach.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/bournemouth.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/brentford.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/brighton.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/cadiz.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/cagliari.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/celta-vigo.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/chelsea.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/clermont-foot.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/cremonese.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/croatia.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/crystal-palace.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/eibar.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/eintracht-frankfurt.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/elche.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/empoli.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/england.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/espanyol.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/estac-troyes.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/everton.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/fc-augsburg.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/fc-schalke-04.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/fiorentina.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/france.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/fsv-mainz-05.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/fulham.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/genoa.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/getafe.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/girona.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/granada.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/hertha-berlin.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/inter.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/iran.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/japan.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/juventus.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/las-palmas.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lazio.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lecce.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/leicester.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lens.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/levante-ud.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lille.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/liverpool.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lorient.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/lyon.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/malaga.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/mallorca.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/manchester-city.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/manchester-united.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/marseille.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/monaco.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/montpellier.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/monza.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/morocco.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/nantes.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/napoli.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/newcastle.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/nice.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/nottingham-forest.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/osasuna.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/paris-saint-germain.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/rayo-vallecano.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/rb-leipzig.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/rc-deportivo-la-coruna.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/real-betis.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/real-madrid.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/real-sociedad.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/reims.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/rennes.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/roma.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/salernitana.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sampdoria.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sassuolo.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sc-freiburg.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sevilla.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sources.json",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/southampton.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/spain.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/spezia.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/sporting-gijon.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/stade-brestois-29.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/strasbourg.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/torino.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/tottenham.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/udinese.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/union-berlin.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/valencia.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/valladolid.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/venezia.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/verona.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/vfb-stuttgart.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/vfl-bochum.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/vfl-wolfsburg.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/villarreal.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/werder-bremen.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/west-ham.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "src/main/ui/public/crests/wolves.png",
+      "category": "club-crests"
+    },
+    {
+      "path": "prediction/artifacts/analysis-forecasts.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/evaluation.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/forecast-experiment.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/matchday-catalog.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/replay-forecast.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/simulation-catalog.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/source-audit.json",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/artifacts/test-predictions.csv",
+      "category": "frozen-predictions"
+    },
+    {
+      "path": "prediction/data/league_56_matches.csv",
+      "category": "model-verification-data"
+    },
+    {
+      "path": "src/main/ui/public/statsbomb-open-data-credit.png",
+      "category": "statsbomb-credit"
+    },
+    {
+      "path": "src/main/ui/src/assets/pitchroom-icon.png",
+      "category": "pitchroom-brand"
+    }
+  ]
+}
