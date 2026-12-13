@@ -62,6 +62,7 @@ try {
       if(route==='data') {
         await page.locator('#data-tab-season').click()
         await page.locator('.season-option').first().waitFor()
+        await page.waitForTimeout(250)
         await page.mouse.move(0,0)
         await capture(`${width}-season`)
       }

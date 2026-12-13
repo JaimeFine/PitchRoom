@@ -19,7 +19,7 @@ try {
     foreach ($name in 'package.json','package-lock.json') { Copy-Item -LiteralPath "$PSScriptRoot/postgres/$name" -Destination $postgres }
     Invoke-Checked npm @('--prefix',$postgres,'ci','--no-audit','--no-fund')
     Invoke-Checked pnpm @('--dir','src/main/ui','install','--frozen-lockfile')
-    Invoke-Checked mvn @('--batch-mode','package')
+    Invoke-Checked mvn @('--batch-mode','--no-transfer-progress','package')
     # Keep the dependency seed across `mvn clean`. The launcher compiles current Java
     # sources and reads only BOOT-INF/lib from this locally built jar.
     Copy-Item -LiteralPath 'target/matchroom-backend-0.1.0.jar' -Destination '.runtime/matchroom-backend-0.1.0.jar'

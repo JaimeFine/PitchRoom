@@ -322,7 +322,7 @@ try {
       }
       const dataTitleStyle = await titleStyle('data', '数据展示')
       assert.match(dataTitleStyle[0], /linear-gradient/)
-      assert.equal(dataTitleStyle[1], '13px')
+      assert.equal(dataTitleStyle[1], '20px')
       assert.match(dataTitleStyle[4], /inset/)
       for (const [route, name] of [['replay', '虚拟竞猜'], ['picks', '竞猜记录']]) {
         assert.deepEqual(await titleStyle(route, name), dataTitleStyle, `${route} title does not match Selected Data`)
@@ -350,7 +350,7 @@ try {
           await title.waitFor()
           const actual = await shellGeometry()
           const corners = await page.locator('.route-view :is(.panel, .page-title, .analysis-hero, .replay-event-card, .replay-controls):visible').evaluateAll(boxes => [...new Set(boxes.map(box => getComputedStyle(box).borderRadius))])
-          assert.ok(corners.every(radius => radius === '13px'), `Inconsistent frame corners: ${route} (${corners})`)
+          assert.ok(corners.every(radius => radius === '20px'), `Inconsistent frame corners: ${route} (${corners})`)
           if (actual.viewport[0] !== width || actual.viewport[1] !== height) console.error(await page.evaluate(() => ['.page-shell', '.head-inner', '.main-frame', '.route-view', '.snapshot-page', '.site-foot'].map(name => {
             const el = document.querySelector(name)
             if (!el) return [name, 'not rendered']
@@ -431,7 +431,7 @@ try {
         assert.equal(await row.evaluate(el => el === document.activeElement), true)
         assert.equal(new URL(page.url()).hash, '#picks/2053392')
       }
-      await personal.getByRole('button', { name: /斯佩齐亚 对 萨勒尼塔纳/ }).click()
+      await personal.getByRole('button', { name: /斯佩齐亚 vs 萨勒尼塔纳/ }).click()
       const pendingDialog = page.getByRole('dialog', { name: '竞猜详情' })
       await pendingDialog.waitFor()
       assert.equal(new URL(page.url()).hash, '#picks/2053392')
@@ -537,8 +537,8 @@ try {
       assert.equal(await page.locator('#board-title').evaluate(el => el === document.activeElement), true)
       await page.setViewportSize({ width: 1440, height: 1000 })
       await page.getByRole('searchbox').fill('尤文图斯 罗马')
-      await page.getByRole('button', { name: /尤文图斯 对 罗马 2021年10月18日/ }).click()
-      await page.getByRole('heading', { name: '尤文图斯 对 罗马' }).waitFor()
+      await page.getByRole('button', { name: /尤文图斯 vs 罗马 2021年10月18日/ }).click()
+      await page.getByRole('heading', { name: '尤文图斯 vs 罗马' }).waitFor()
       await page.getByRole('button', { name: '近期战绩', exact: true }).click()
       await page.getByRole('heading', { name: '最近五次交手' }).waitFor()
       await page.getByRole('button', { name: '比分分布', exact: true }).click()
@@ -564,7 +564,7 @@ try {
       assert.equal(await page.locator('.fan-board .fixture.is-active .fixture-final strong').innerText(), '1:0')
       await page.getByRole('link', { name: '虚拟竞猜', exact: true }).click()
       await page.getByRole('searchbox').fill('热那亚 森索罗')
-      await page.getByRole('button', { name: /热那亚 对 森索罗 2021年10月17日/ }).click()
+      await page.getByRole('button', { name: /热那亚 vs 森索罗 2021年10月17日/ }).click()
       assert.match(await title.innerText(), /热那亚[\s\S]*森索罗/)
       await page.locator('.markets label').filter({ hasText: '平局' }).click()
       await page.getByRole('button', { name: '保存竞猜', exact: true }).click()
@@ -579,14 +579,14 @@ try {
       const total = [[id, 0], [draw, 1]].reduce((sum, [fixtureId, index]) => sum + Math.trunc(board.fixtures.find(match => match.id === fixtureId).odds[index] * 10 + 1e-8) - 10, starterNet)
       assert.deepEqual(await personal.getByRole('group', { name: '虚拟积分钱包' }).locator('b').allTextContents(), [String(80+total), '20', showNet(total)])
       assert.equal(await page.getByRole('link', { name: '竞猜记录', exact: true }).innerText(), '竞猜记录')
-      await personal.getByRole('button', { name: /热那亚 对 森索罗/ }).click()
+      await personal.getByRole('button', { name: /热那亚 vs 森索罗/ }).click()
       await resultDialog.waitFor()
       assert.equal(await resultDialog.locator('.result-score strong').innerText(), '2:2')
       await resultDialog.getByRole('button', { name: '查看赛事回放' }).click()
       await page.locator('.replay-event-card .score').filter({ hasText: /^2:2$/ }).waitFor()
       console.log('PASS: personal starter rows persist; settled rows show results, and replayable fixtures open their replay')
       await page.getByRole('link', { name: '模型评估' }).click()
-      await page.getByRole('heading', { name: '热那亚 对 森索罗' }).waitFor()
+      await page.getByRole('heading', { name: '热那亚 vs 森索罗' }).waitFor()
       await page.getByRole('heading', { name: '先看历史，再猜未来' }).waitFor()
       assert.equal(await page.locator('.split-list li').count(), 2)
       await page.getByRole('heading', { name: '是否超过历史频率基线？' }).waitFor()
@@ -1008,8 +1008,3 @@ try {
   if (occupied.listening) occupied.close()
   consoleDemo.stdin.destroy()
 }
-
-
-
-
-
