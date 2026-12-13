@@ -2,6 +2,27 @@
 
 PitchRoom is a football analytics and match prediction application. It combines historical match exploration, shot maps and expected goals (xG), pre-match probabilities from a frozen model, and a virtual-points prediction simulator. It uses historical data and does not support real-money betting.
 
+## Interface Preview
+
+Screenshots of the running Vue application using historical match data. The screenshots show the interface only; the underlying dataset and resource bundle are not distributed through GitHub.
+
+### Match analysis
+
+![PitchRoom match analysis with a fixture sidebar, three-way probabilities, recent form, and likely scorelines](docs/screenshots/match-analysis.png)
+
+### Shot analytics
+
+![Interactive football shot map with shot quality, team comparisons, and a cumulative expected-goals chart](docs/screenshots/shot-analytics.png)
+
+### Prediction ledger and mobile replay
+
+<table>
+  <tr>
+    <td valign="top"><img src="docs/screenshots/prediction-ledger.png" width="600" alt="Desktop ledger with settled and pending picks and a virtual wallet summary"><br><strong>Desktop ledger</strong> — settlement status and virtual-point changes.</td>
+    <td valign="top"><img src="docs/screenshots/mobile-prediction.png" width="220" alt="Mobile replay with matchup, three-way odds, saved prediction, and simulated kickoff control"><br><strong>Mobile replay</strong> — pick selection and kickoff controls.</td>
+  </tr>
+</table>
+
 ## Quick Start (Windows x64)
 
 GitHub contains the application code and project-owned assets, including the PitchRoom logo. The original datasets and generated forecasts stay off GitHub. Obtain compatible local data and any third-party artwork you are authorized to use. Start with the [data sources](docs/data-sources.md), [required file layout](scripts/resource-layout.json), and [resource preparation guide](docs/data-setup.md). A clone alone cannot run the full demo, and independently sourced data may produce different results.
